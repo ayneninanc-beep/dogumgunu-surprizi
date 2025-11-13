@@ -1,1 +1,92 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Doğum Günü Sürprizi</title>
+<style>
+  :root{
+    --bg:#0f1724;
+    --card:#0b1220;
+    --accent:#f97316;
+    --text:#e6eef8;
+  }
+  *{box-sizing:border-box;font-family:Inter,system-ui,Segoe UI,Roboto,"Helvetica Neue",Arial;}
+  body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,var(--bg),#061226);color:var(--text);}
+  .card{width:94%;max-width:900px;background:linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.01));padding:28px;border-radius:18px;box-shadow:0 10px 40px rgba(2,6,23,0.6);display:grid;grid-template-columns:1fr 360px;gap:18px;}
+  .left{padding:6px;}
+  h1{margin:0 0 8px;font-size:2rem;}
+  p.lead{margin:0 0 16px;line-height:1.4;font-size:1.05rem;opacity:0.95}
+  .reveal-btn{background:var(--accent);border:none;padding:12px 18px;border-radius:12px;font-weight:700;color:#08101a;cursor:pointer;box-shadow:0 6px 18px rgba(249,115,22,0.18);}
+  .secret{margin-top:14px;padding:14px;border-radius:12px;background:rgba(255,255,255,0.02);display:none}
+  .right{display:flex;flex-direction:column;gap:12px;align-items:center;justify-content:center}
+  img.hero{width:100%;height:auto;border-radius:12px;object-fit:cover;max-height:260px}
+  .audio-controls{display:flex;gap:8px;align-items:center}
+  .small{font-size:0.9rem;opacity:0.9}
+  @media (max-width:880px){.card{grid-template-columns:1fr;}.right{order:-1}}
+</style>
+</head>
+<body>
+<div class="card">
+  <div class="left">
+    <h1>Mutlu Yıllar, Sevgilim 🎉</h1>
+    <p class="lead">Sana küçük bir sürpriz hazırladım — aşağıdaki düğmeye basınca özel mesajı göreceksin.</p>
 
+    <button class="reveal-btn" id="revealBtn">Sürprizi Göster 🎁</button>
+
+    <div class="secret" id="secret">
+      <h2>Senin için...</h2>
+      <p class="small">Bugün ve her gün yanındayım. Seni çok seviyorum. 💖</p>
+    </div>
+
+    <p class="small" style="margin-top:16px">İstersen bu sayfayı kendi fotoğrafların, favori şarkın veya bir video ile özelleştirebilirsin.</p>
+  </div>
+
+  <div class="right">
+    <img class="hero" id="hero" src="https://images.unsplash.com/photo-1529626455594-4ff0802cfb7e?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=placeholder" alt="Sürpriz fotoğraf">
+    <div class="audio-controls">
+      <button id="playBtn" class="reveal-btn" style="background:transparent;color:var(--text);border:1px solid rgba(255,255,255,0.06);">Müziği Çal ▶️</button>
+      <span class="small">(Tarayıcı izin verirse çalacak)</span>
+    </div>
+  </div>
+</div>
+
+<audio id="bgAudio" loop preload="none">
+  <source src="https://cdn.pixabay.com/download/audio/2021/09/08/audio_sample.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+  const revealBtn = document.getElementById('revealBtn');
+  const secret = document.getElementById('secret');
+  const bgAudio = document.getElementById('bgAudio');
+  const playBtn = document.getElementById('playBtn');
+
+  revealBtn.addEventListener('click', ()=>{
+    secret.style.display = secret.style.display === 'block' ? 'none' : 'block';
+    revealBtn.textContent = secret.style.display === 'block' ? 'Gizle' : 'Sürprizi Göster 🎁';
+  });
+
+  playBtn.addEventListener('click', async () => {
+    try {
+      if (bgAudio.paused) {
+        await bgAudio.play();
+        playBtn.textContent = 'Müziği Durdur ⏸';
+      } else {
+        bgAudio.pause();
+        playBtn.textContent = 'Müziği Çal ▶️';
+      }
+    } catch(e) {
+      alert('Tarayıcı otomatik oynatmayı engellemiş olabilir. Lütfen sayfada etkileşim sağlayın (düğmeye tıklayın).');
+    }
+  });
+
+  (function applyQuery(){
+    const params = new URLSearchParams(location.search);
+    if(params.has('to')){
+      const name = decodeURIComponent(params.get('to'));
+      document.querySelector('h1').textContent = `Mutlu Yıllar, ${name} 🎉`;
+    }
+  })();
+</script>
+</body>
+</html>
